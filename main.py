@@ -112,4 +112,10 @@ plt.tight_layout()
 plt.show()
 
 
-
+population_totaux = [sum(population_2008_fin), sum(population_2016_fin), sum(population_2021_fin), sum(population_2023_fin)]
+annees = ['2008', '2016', '2021', '2023']
+plt.plot(annees, population_totaux, marker='o')
+plt.title("Évolution de la population totale des 15 villes les plus peuplées du 89")
+plt.xlabel("Années")
+plt.ylabel("Population")
+plt.show()
