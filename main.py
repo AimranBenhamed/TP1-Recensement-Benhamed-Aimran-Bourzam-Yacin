@@ -6,13 +6,16 @@ with open('donnees_2008.csv',newline='') as csvfile:
     reader=csv.reader(csvfile,delimiter=',')
     for row in reader:
         communes_2008.append(row)
-#print(communes_2008)
+
 
 repartition_2008=[]
 for i in range(len(communes_2008)):
     if communes_2008[i][2] == '89':
         repartition_2008.append(communes_2008[i])
-print(repartition_2008)
+
+repartition_2008.sort(key=lambda x: int(x[9]))
+
+
 
 
 
@@ -26,7 +29,10 @@ repartition_2016=[]
 for i in range(len(communes_2016)):
     if communes_2016[i][2] == '89':
         repartition_2016.append(communes_2016[i])
-print(repartition_2016)
+
+repartition_2016.sort(key=lambda x: int(x[9]))
+
+
 
 
 communes_2021 = []
@@ -44,8 +50,7 @@ for ville_2021 in communes_2021:
 
 repartition_2021.sort(key=lambda x: int(x[5]))
 
-print(repartition_2021)
-print("separation ############################################")
+
 
 communes_2023 = []
 
@@ -62,4 +67,49 @@ for ville_2023 in communes_2023:
 
 repartition_2023.sort(key=lambda x: int(x[10]))
 
-print(repartition_2023)
+
+
+villes_top15_2008= repartition_2008[-15:]
+villes_2008_fin = [ ville[6] for ville in villes_top15_2008]
+population_2008_fin = [ ville[-1] for ville in villes_top15_2008]
+population_2008_fin = [ int(x) for x in population_2008_fin ]
+fig , axes = plt.subplots(1,2,figsize=(16,8))
+axes[0].pie(population_2008_fin, labels = villes_2008_fin , autopct = '%1.1f%%')
+axes[0].set_title("Population des 15 villes les plus peuples du 89 en 2008")
+plt.tight_layout()
+plt.show()
+
+
+villes_top15_2016= repartition_2016[-15:]
+villes_2016_fin = [ ville[6] for ville in villes_top15_2016]
+population_2016_fin = [ ville[-1] for ville in villes_top15_2016]
+population_2016_fin = [ int(x) for x in population_2016_fin ]
+fig , axes = plt.subplots(1,2,figsize=(16,8))
+axes[1].pie(population_2016_fin, labels = villes_2016_fin , autopct = '%1.1f%%')
+axes[1].set_title("Population des 15 villes les plus peuples du 89 en 2016")
+plt.tight_layout()
+plt.show()
+
+
+villes_top15_2021 = repartition_2021[-15:]
+villes_2021_fin = [ville[4] for ville in villes_top15_2021]
+population_2021_fin = [ville[-1] for ville in villes_top15_2021]
+population_2021_fin = [int(x) for x in population_2021_fin]
+fig, axes = plt.subplots(1, 2, figsize=(16, 8))
+axes[0].pie(population_2021_fin, labels=villes_2021_fin, autopct='%1.1f%%')
+axes[0].set_title("Population des 15 villes les plus peuplées du 89 en 2021")
+plt.tight_layout()
+plt.show()
+
+villes_top15_2023 = repartition_2023[-15:]
+villes_2023_fin = [ville[4] for ville in villes_top15_2023]
+population_2023_fin = [ville[-1] for ville in villes_top15_2023]
+population_2023_fin = [int(x) for x in population_2023_fin]
+fig, axes = plt.subplots(1, 2, figsize=(16, 8))
+axes[1].pie(population_2023_fin, labels=villes_2023_fin, autopct='%1.1f%%')
+axes[1].set_title("Population des 15 villes les plus peuplées du 89 en 2023")
+plt.tight_layout()
+plt.show()
+
+
+
